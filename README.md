@@ -2,7 +2,7 @@
 
 > **Accept this assignment:** [GitHub Classroom Link](https://classroom.github.com/a/SC1jeftp)
 >
-> **Due:** January 19, 2026 at 11:59 PM EST
+> **Due:** January 25, 2027 at 11:59 PM EST
 >
 > Click the link above to create your private repository for this assignment. Complete your work in Google Colab, then push your notebook to the repository before the deadline.
 
@@ -503,7 +503,7 @@ This assignment is designed to be completed in **one week (7 days)**. While subs
 
 ### Course Materials
 
-- [**Week 1 Lecture Slides**](https://context-lab.com/llm-course/#week1): Review pattern matching and ELIZA discussion
+- [**Weeks 1–2 Lecture Slides**](https://context-lab.com/llm-course/#week1): Review pattern matching and ELIZA discussion
 - **Course Readings**: [Weizenbaum (1966)](https://web.stanford.edu/class/cs124/p36-weizenabaum.pdf), along with [Fedorenko et al. (2024)](https://www.nature.com/articles/s41586-024-07522-w) and [Lupyan et al. (2020)](https://doi.org/10.1016/j.tics.2020.08.005) on language and thought
 
 ### Going Deeper (Optional)
@@ -539,7 +539,7 @@ This assignment is submitted via **GitHub Classroom**. Follow these steps:
 
 5. **Verify submission**: Check that your latest commit appears in your GitHub repository before the deadline
 
-**Deadline**: January 19, 2026 at 11:59 PM EST
+**Deadline**: January 25, 2027 at 11:59 PM EST
 
 ### Notebook Requirements
 
@@ -547,7 +547,7 @@ This assignment is submitted via **GitHub Classroom**. Follow these steps:
 2. **Dependencies**: Include all imports and installations in the notebook
 3. **Data**: The `instructions.txt` file should be loaded in your notebook (code for doing this is in the template notebook provided with the assignment)
 4. **Output**: Keep cell outputs visible in your submission
-7. **Deadline**: January 19, 2026 at 11:59 PM EST
+7. **Deadline**: January 25, 2027 at 11:59 PM EST
 
 ### Before Submission Checklist
 
@@ -583,7 +583,7 @@ Violations of academic integrity will result in a failing grade for the assignme
 
 If you have questions about the assignment:
 1. Review this README and the Weizenbaum paper
-2. Check the Week 1 lecture materials
+2. Check the Weeks 1–2 lecture materials
 3. Post in the course discussion forum on Discord
 4. Attend office hours
 5. Email me with specific questions
