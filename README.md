@@ -347,6 +347,8 @@ Submit a **single Jupyter notebook** that includes:
 
 ## Evaluation Criteria
 
+Meeting all of the requirements earns a solid "B." Going above and beyond, or going especially deep into one or more parts of the assignment, moves your work into (potential) "A" territory.
+
 ### Technical Implementation (40 points)
 
 - **Core ELIZA functionality** (25 pts): Correct implementation of all required components
