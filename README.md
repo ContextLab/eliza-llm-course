@@ -261,7 +261,7 @@ Write a thoughtful reflection (500-1000 words in total) addressing:
 
 ## Part 4: Extensions (Optional Bonus)
 
-Choose one or more extensions to enhance your ELIZA:
+Choose one or more extensions to enhance your ELIZA. Each is worth +1 point, up to +5 in total (the assignment is out of 100).
 
 ### Extension 1: Advanced Pattern Matching
 
@@ -343,7 +343,7 @@ Submit a **single marimo notebook** that includes:
 - Runs without errors in molab
 
 ### Optional Bonus
-- Any extensions you implement (+5-15% extra credit depending on depth)
+- +1 point for each extension you implement, up to +5 in total
 
 ## Evaluation Criteria
 
