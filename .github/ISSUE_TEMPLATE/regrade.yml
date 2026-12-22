@@ -1,0 +1,24 @@
+name: Request a regrade
+description: Ask for this assignment to be graded again. You can do this once per assignment.
+title: "Regrade request"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Push your revised notebook first, then fill in this form. You can request a regrade after your grade has been returned, and only once for each assignment. The hidden checks and tests may change between rounds, for better or worse. The second grade is final.
+  - type: dropdown
+    id: track
+    attributes:
+      label: Which track?
+      options:
+        - "Fast (auto-regrade): AI-generated feedback plus Professor Manning's notes"
+        - "Slow (manual regrade): Professor Manning checks it by hand"
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: What did you change?
+      description: A brief summary or bulleted list.
+    validations:
+      required: true
