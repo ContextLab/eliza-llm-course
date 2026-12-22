@@ -26,7 +26,7 @@ eliza-llm-course/
 ## Conventions
 
 - Notebook opens in Colab via badge at top
-- Students fork via GitHub Classroom, not direct clone
+- Students work in the marimo version, `book/content/assignments/eliza.py` in the course repository, opened in molab. The `.ipynb` here is the older Jupyter version.
 - Autograder runs from private teaching-tools repo
 
 ## Anti-Patterns

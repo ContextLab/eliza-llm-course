@@ -1,10 +1,10 @@
 # Assignment 1: Building the ELIZA Chatbot
 
-> **Accept this assignment:** [GitHub Classroom Link](https://classroom.github.com/a/SC1jeftp)
+> **Start here:** [Open the notebook](https://molab.marimo.io/github/ContextLab/llm-course/blob/main/book/content/assignments/eliza.py)
 >
 > **Due:** January 25, 2027 at 11:59 PM EST
 >
-> Click the link above to create your private repository for this assignment. Complete your work in Google Colab, then push your notebook to the repository before the deadline.
+> Click the link above to open the starter notebook in your browser. There is nothing to install.
 
 ---
 
@@ -310,7 +310,7 @@ Document design decisions and performance improvements.
 
 ## Deliverables
 
-Submit a **single Jupyter notebook** that includes:
+Submit a **single marimo notebook** that includes:
 
 ### 1. Implementation (40%)
 - Complete, working ELIZA chatbot implementation following the template notebook
@@ -340,7 +340,7 @@ Submit a **single Jupyter notebook** that includes:
 - Well-organized notebook structure
 - Clear markdown explanations throughout
 - Proper formatting and readability
-- Runs without errors in Google Colab
+- Runs without errors in molab
 
 ### Optional Bonus
 - Any extensions you implement (+5-15% extra credit depending on depth)
@@ -436,7 +436,7 @@ This assignment is designed to be completed in **one week (7 days)**. While subs
 - **Days 1-2**: Implement core ELIZA functionality (pattern matching, pre/post-substitutions, synonym handling, conversation loop)
 - **Days 3-4**: Conduct conversation testing and analysis (at least 5 diverse conversation scenarios, ELIZA effect analysis, pattern effectiveness analysis)
 - **Days 5-6**: Complete comparison with modern chatbots and write your reflections and discussions
-- **Day 7**: Polish your notebook, test it in a fresh Colab session, and prepare for submission
+- **Day 7**: Polish your notebook, restart it and check that every cell runs, and prepare for submission
 
 **Key tip**: These phases can overlap! While implementing, you can begin testing. While analyzing, you can refine your implementation. The daily breakdown above represents the primary focus for each phase, but iterating and moving between phases is normal and expected. Start early in the week and test incrementally as you build each component.
 
@@ -468,9 +468,9 @@ This assignment is designed to be completed in **one week (7 days)**. While subs
 - **ELIZA Online Implementations**: Helpful for seeing expected behavior
   - [context-lab.com/llm-course/demos/eliza]](https://context-lab.com/llm-course/demos/eliza/)
 
-- **Google Colaboratory**: Setup-free resource for writing and running code on Google Cloud machines
-  - [Link](https://colab.research.google.com/)
-  - Your assignment **must** run in Google Colaboratory: to test it, press the "Run all" button, or select "Runtime" > "Run all" from the menu. Make sure that *all* parts of the notebook run without crashing before you submit!!
+- **molab**: a free website for running marimo notebooks
+  - [Link](https://molab.marimo.io/)
+  - Your assignment **must** run in molab. To test it, restart the notebook and make sure that *all* parts run without errors.
 
 - **Dartmouth GenAI**: Free access to powerful LLMs that can help with coding (only for Dartmouth students, faculty, and staff)
   - [Link (requires Dartmouth NetID)](https://chat.dartmouth.edu/)
@@ -514,36 +514,19 @@ This assignment is designed to be completed in **one week (7 days)**. While subs
 
 ## Submission Guidelines
 
-### GitHub Classroom Submission
+### How to Submit
 
-This assignment is submitted via **GitHub Classroom**. Follow these steps:
+1. **Open the starter notebook**: [open it in molab](https://molab.marimo.io/github/ContextLab/llm-course/blob/main/book/content/assignments/eliza.py) and sign in with a Google or GitHub account. Press **Fork** to make your own copy, which molab saves for you.
+2. **Do the work** in that notebook.
+3. **Submit**: sign in with the button at the top of the notebook, then press **Submit** at the bottom. You can submit again until the deadline; your last submission counts.
 
-1. **Accept the assignment**: Click the [accept assignment link](https://classroom.github.com/a/SC1jeftp)
-   - This creates your own private repository for the assignment (note the repository name!)
-   - Template repository (your private version will be based on this template): [github.com/ContextLab/eliza-llm-course](https://github.com/ContextLab/eliza-llm-course)
-
-2. Click the notebook (`.ipynb` file) to view it in GitHub
-
-3. Click the "Open in Colab" badge at the top.  This will open a new Colaboratory session.
-
-4. Click the Copy to Drive button (at the top) to create an editable copy that you can work on.
-
-4. Make your edits to the notebook file in Google Colaboratory.
-
-5. Save your changes back to GitHub using File > Save a copy in GitHub:
-  - Select the repository for your assignment from the dropdown menu
-  - Change the File path to "Assignment1_ELIZA.ipynb" (i.e., remove the "Copy_of_" text at the beginning)
-  - Add a note to the Commit message field, or leave it as the default
-  - Make sure the "Include a link to Colab" box is checked
-  - Press the "OK" button. This will sync your changes back to your GitHub repository.
-
-5. **Verify submission**: Check that your latest commit appears in your GitHub repository before the deadline
+If the Submit button doesn't work, download the notebook from the notebook menu (a `.py` file) and upload it to this assignment on Canvas before the deadline. [More about submitting](https://context-lab.com/llm-course/assignments/).
 
 **Deadline**: January 25, 2027 at 11:59 PM EST
 
 ### Notebook Requirements
 
-1. **Runtime**: The notebook must run from start to finish without errors in a fresh Colab session
+1. **Runtime**: The notebook must run from start to finish without errors after a restart
 2. **Dependencies**: Include all imports and installations in the notebook
 3. **Data**: The `instructions.txt` file should be loaded in your notebook (code for doing this is in the template notebook provided with the assignment)
 4. **Output**: Keep cell outputs visible in your submission
@@ -558,7 +541,7 @@ This assignment is submitted via **GitHub Classroom**. Follow these steps:
 - [ ] Reflection addresses all required questions
 - [ ] Code is well-commented and organized
 - [ ] All markdown cells provide clear explanations
-- [ ] Notebook runs without errors in fresh Colab session
+- [ ] Notebook runs without errors after a restart
 - [ ] Cell outputs are visible and meaningful
 - [ ] Formatting is clean and professional
 
