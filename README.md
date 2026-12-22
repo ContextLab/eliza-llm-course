@@ -55,7 +55,7 @@ Unlike modern chatbots that use machine learning, ELIZA operates purely through:
 1. **Pattern Matching**: Identifying keywords and patterns in user input
 2. **Text Transformations**: Applying substitutions to normalize and manipulate text
 3. **Template Responses**: Using predefined templates to generate replies
-4. **Context-Free Operation**: No memory, no learning, no real understanding
+4. **Almost No Context**: One simple memory rule (patterns marked with `$`), no learning, no real understanding
 
 Despite this simplicity, ELIZA can create surprisingly convincing conversational experiences, especially when mimicking a Rogerian psychotherapist who reflects questions back to the patient.
 
@@ -104,7 +104,7 @@ Your chatbot needs to match user input against a set of predefined patterns (as 
 - **Decomposition rules**: These define how to break down a sentence into components.
 - **Reassembly rules**: These dictate how to form a response based on the decomposed parts of the sentence.
 
-For example, if the user says, "I feel sad," a decomposition rule might match `I feel *`, and a reassembly rule might respond with, "Why do you feel sad?"
+For example, if the user says, "I am feeling sad," the decomposition rule `* i am * @sad *` matches, and its first reassembly rule responds with, "I am sorry to hear that you are sad."
 
 You should:
 - Match user input to the most relevant pattern.
@@ -116,7 +116,7 @@ Once the chatbot has generated a response, it should perform **post-substitution
 - `i` → `you`
 - `your` → `my`
 
-For instance, if the user says, "I feel sad," and the chatbot's response is based on a pattern that reflects the user’s words back, the chatbot might generate, "Why do you feel sad?" It will then substitute "I" with "you" to respond with, "Why do you feel sad?"
+For instance, if the user says, "My dog hates me," the reassembly rule `Your (2) ?` reflects the captured words "dog hates me" back. Post-substitution changes "me" to "you" in those words, so the chatbot responds with, "Your dog hates you?"
 
 ### 8. Generate Responses and Continue the Loop
 Once the chatbot generates a response, it should display the response and continue the conversation until the user types a quit command. The chatbot should have default responses if no patterns match the user input, such as:
@@ -127,7 +127,7 @@ I'm not sure I understand you fully. Can you elaborate?
 ### 9. Quit and Final Message
 When the user inputs one of the quit keywords (e.g., `bye` or `quit`), the chatbot should print a final message, like:
 ```
-That will be $200. See you again next week.
+See you again next week.
 ```
 
 ### Example Conversation
@@ -137,11 +137,11 @@ Your chatbot should handle a conversation like the following:
 ```
 Chatbot: Welcome. What brings you here today?
 User: I am feeling sad.
-Chatbot: Why do you feel sad?
+Chatbot: I am sorry to hear that you are sad.
 User: I can't stop thinking about my family.
 Chatbot: Tell me more about your family.
-User: I have to go now.
-Chatbot: That will be $200. See you again next week.
+User: bye
+Chatbot: That will be $200.
 ```
 
 ### Implementation Requirements
