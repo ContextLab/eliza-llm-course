@@ -1,10 +1,10 @@
 # Assignment 1: Building the ELIZA Chatbot
 
-> **Accept this assignment:** [GitHub Classroom Link](https://classroom.github.com/a/SC1jeftp)
+> **Getting your repository:** GitHub will email you an invitation to your own private repository ([details below](#getting-your-repository))
 >
 > **Due:** January 25, 2027 at 11:59 PM EST
 >
-> Click the link above to create your private repository for this assignment. Complete your work in Google Colab, then push your notebook to the repository before the deadline.
+> Complete your work in Google Colab, then push your notebook to the repository before the deadline.
 
 ---
 
@@ -516,12 +516,12 @@ This assignment is designed to be completed in **one week (7 days)**. While subs
 
 ## Submission Guidelines
 
-### GitHub Classroom Submission
+### Getting Your Repository
 
-This assignment is submitted via **GitHub Classroom**. Follow these steps:
+I'll make a private repository for you for this assignment, and GitHub will email you an invitation. You'll need to accept the invitation before you can see your repository (or push anything to it). If you can't find the email, try checking your spam folder. Invitations run out after a week, so if yours stops working, please let me know and I'll send you another one.
 
-1. **Accept the assignment**: Click the [accept assignment link](https://classroom.github.com/a/SC1jeftp)
-   - This creates your own private repository for the assignment (note the repository name!)
+1. **Accept the invitation**: Use the link in the email from GitHub
+   - Your repository will be called `eliza-llm-course-YOUR_USERNAME`
    - Template repository (your private version will be based on this template): [github.com/ContextLab/eliza-llm-course](https://github.com/ContextLab/eliza-llm-course)
 
 2. Click the notebook (`.ipynb` file) to view it in GitHub
