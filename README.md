@@ -453,22 +453,22 @@ This assignment is designed to be completed in **one week (7 days)**. While subs
 ### Additional Context
 
 2. **Weizenbaum, J. (1976)**. "Computer Power and Human Reason: From Judgment to Calculation"
-   - [PDF Link](http://blogs.evergreen.edu/cpat/files/2013/05/Computer-Power-and-Human-Reason.pdf)
+   - [About the book](https://en.wikipedia.org/wiki/Computer_Power_and_Human_Reason)
    - Weizenbaum's later reflections on ELIZA and AI ethics
    - Highly relevant to your reflection section
 
 3. **Hofstadter, D. (1995)**. "Fluid Concepts and Creative Analogies: Computer Models of the Fundamental Mechanisms of Thought"
-   - [PDF Link](https://psycnet.apa.org/record/1995-98269-000)
+   - [About the book](https://en.wikipedia.org/wiki/Fluid_Concepts_and_Creative_Analogies)
    - Chapter on the copycat program and understanding vs. simulation
 
 4. **Turkle, S. (2011)**. "Alone Together: Why We Expect More from Technology and Less from Each Other"
-   - [PDF Link](https://link.springer.com/article/10.1007/s10615-014-0511-4)
+   - [Review of the book](https://link.springer.com/article/10.1007/s10615-014-0511-4)
    - Modern examination of human-computer emotional connections
 
 ### Technical Resources
 
 - **ELIZA Online Implementations**: Helpful for seeing expected behavior
-  - [context-lab.com/llm-course/demos/eliza]](https://context-lab.com/llm-course/demos/eliza/)
+  - [context-lab.com/llm-course/demos/eliza](https://context-lab.com/llm-course/demos/eliza/)
 
 - **Google Colaboratory**: Setup-free resource for writing and running code on Google Cloud machines
   - [Link](https://colab.research.google.com/)
