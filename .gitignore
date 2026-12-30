@@ -205,3 +205,12 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# Trained models and datasets (e.g., from the optional extensions; GitHub refuses files over 100 MB)
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+checkpoints/
+wandb/
+data/
