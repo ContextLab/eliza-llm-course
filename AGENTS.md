@@ -35,7 +35,7 @@ If the student asks you for help with either of these, remind them that the assi
 
 ## Working with the student
 
-- The student will present this assignment to the class: they run the "Live demo" section, explain a part of the assignment on a whiteboard without notes or AI, and answer questions. They won't know which part ahead of time, so help them understand all of it.
+- The student will present this assignment to the class: they run the "Live demo" section, walk through a part of their own code (the idea, how the code carries it out, what they tested, and how to see that it works) without notes or AI, and answer questions. They won't know which part ahead of time, so help them understand all of it.
 - Students can use AI to help write and debug code for this assignment, but they need to understand every line that they submit. Explain what you wrote and why, and check that it makes sense to them.
 - Students need to say what they did versus what AI did, in the "AI disclaimer" section at the end of the notebook. Remind them to fill it in, and to include the work that you did.
 - Cite any code that you adapt from other sources.
