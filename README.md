@@ -334,13 +334,13 @@ You'll turn in one notebook. Here's what goes in it, and how much each part is w
 
 Any figures should be saved as ordinary pictures in the notebook (e.g., using matplotlib). Interactive figures (e.g., from plotly) won't show up when I look at your work.
 
-## Presenting Your Work (40 points)
+## Presenting Your Work (50 points)
 
 You'll present this assignment during the X-hour on **Thursday, January 28 (12:15–1:05)**. You'll have about 10 minutes:
 
 1. **Run your chatbot live** (about 3 minutes, 10 points). Show us a conversation, using the "Live demo" section of your notebook. Please also share a link, so that the whole class can chat with your ELIZA.
-2. **Walk us through part of your code** (about 5 minutes, 20 points). I'll choose the part at random, and you'll find out what it is when it's your turn. Everyone will get a different part. You'll put your notebook on the screen, and tell us what the idea is, how *your* code carries it out, what you tested, and how we can see that it works. You can run your code and draw on the whiteboard, but you won't be able to use notes or AI. Have your full notebook open and already run before class starts (the copy that you share for the demo won't have everything in it).
-3. **Answer questions** from me and your classmates (about 2 minutes, 10 points).
+2. **Walk us through part of your code** (about 5 minutes, 25 points). I'll choose the part at random, and you'll find out what it is when it's your turn. Everyone will get a different part. You'll put your notebook on the screen, and tell us what the idea is, how *your* code carries it out, what you tested, and how we can see that it works. You can run your code and draw on the whiteboard, but you won't be able to use notes or AI. Have your full notebook open and already run before class starts (the copy that you share for the demo won't have everything in it).
+3. **Answer questions** from me and your classmates (about 2 minutes, 15 points).
 
 The best way to prepare is to make sure that you understand how *all* of your notebook works. Try explaining each part out loud, without looking at your code!
 
@@ -365,7 +365,7 @@ If you meet all of the requirements, you'll earn a solid "B." To move into (pote
 
 The [syllabus](https://context-lab.com/llm-course/syllabus/) has the grading scale, and it explains how the grading process works.
 
-Your notebook is scored out of 100 points, using the categories below. That score counts for 60 of the 100 points for this assignment, and your presentation is worth the other 40. For example, if you earn 90 points for your notebook and 34 for your presentation, your grade would be 0.6 × 90 + 34 = 88. (The "Presentation" category below is about how your notebook looks and reads, not your live presentation.)
+Your notebook is scored out of 100 points, using the categories below. That score counts for 50 of the 100 points for this assignment, and your presentation is worth the other 50. For example, if you earn 90 points for your notebook and 43 for your presentation, your grade would be 0.5 × 90 + 43 = 88. Bonus points only count if you earn at least 20 of the 25 walkthrough points. (The "Presentation" category below is about how your notebook looks and reads, not your live presentation.)
 
 ### Technical Implementation (40 points)
 
