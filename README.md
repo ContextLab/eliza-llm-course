@@ -334,11 +334,38 @@ You'll turn in one notebook. Here's what goes in it, and how much each part is w
 
 Any figures should be saved as ordinary pictures in the notebook (e.g., using matplotlib). Interactive figures (e.g., from plotly) won't show up when I look at your work.
 
+## Presenting Your Work (40 points)
+
+You'll present this assignment during the X-hour on **Thursday, January 28 (12:15–1:05)**. You'll have about 10 minutes:
+
+1. **Run your chatbot live** (about 4 minutes, 10 points). Show us a conversation, using the "Live demo" section of your notebook. Please also share a link, so that the whole class can chat with your ELIZA.
+2. **Explain a hard part of this assignment on the whiteboard** (about 3 minutes, 20 points). I'll choose the part at random, and you'll find out what it is when you get to the whiteboard. Everyone will get a different part. You won't be able to use notes, your laptop, or AI.
+3. **Answer questions** from me and your classmates (about 2 minutes, 10 points).
+
+The best way to prepare is to make sure that you understand how *all* of your notebook works. Try explaining each part out loud, without looking at your code!
+
+### Sharing Your Demo
+
+Your repository is private, so your classmates can't open it. To make a link that they can use:
+
+1. In Colab, choose **File > Save a copy in Drive**.
+2. In the copy, delete everything except the setup, your code from Part 1, and the "Live demo" section. (Nobody else needs to see your analysis or your reflection.)
+3. Uncomment the last line of the demo, so that people can type to your chatbot.
+4. Click **Share**, change "Restricted" to "Anyone with the link", and copy the link.
+5. Open the link in a private browser window to make sure that it opens. Then run the whole copy in a fresh session. It should take less than 2 minutes to get to the first greeting.
+6. Post your link on Discord on the day of the session, before 12:15.
+
+If your notebook is late, or if you can't make it to the session, you'll present to me during an office hour within 1 week of the X-hour. The [syllabus](https://context-lab.com/llm-course/syllabus/) has the details.
+
+---
+
 ## Evaluation Criteria
 
 If you meet all of the requirements, you'll earn a solid "B." To move into (potential) "A" territory, you'll need to go above and beyond, or go especially deep into one or more parts of the assignment. If you're not sure what that might look like, please ask me!
 
-The [syllabus](https://context-lab.com/llm-course/syllabus/) has the grading scale, and it explains how the grading process works. The points break down like this:
+The [syllabus](https://context-lab.com/llm-course/syllabus/) has the grading scale, and it explains how the grading process works.
+
+Your notebook is scored out of 100 points, using the categories below. That score counts for 60 of the 100 points for this assignment, and your presentation is worth the other 40. For example, if you earn 90 points for your notebook and 34 for your presentation, your grade would be 0.6 × 90 + 34 = 88. (The "Presentation" category below is about how your notebook looks and reads, not your live presentation.)
 
 ### Technical Implementation (40 points)
 
@@ -529,6 +556,7 @@ Please check that your notebook:
 - Has all five conversations, all three analyses, and your reflection
 - Shows the outputs of your code (I'll be looking at the saved results and figures)
 - Doesn't have any leftover template text
+- Has a "Live demo" section that works
 - Has a filled-in "AI disclaimer" section that also says who you worked with (if anyone)
 
 ## Academic Integrity
