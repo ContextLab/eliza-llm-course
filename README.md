@@ -257,10 +257,10 @@ Write a reflection (500-1000 words in total) on the four topics below. This part
 
 If you'd like to take your ELIZA further, choose one or more of these extensions. Each is worth +1 point if you get it working and explain it, up to +5 in total (the assignment is out of 100). The memory rule (`$`) doesn't count as an extension, since it's part of the basic rules file.
 
-1. **Advanced pattern matching**: Improve the pattern matching using regular expressions (instead of simple wildcards), part-of-speech tagging (to match grammatical patterns), and named entity recognition (to identify people, places, etc.). Compare the enhanced version with your original.
+1. **Advanced pattern matching**: Improve the pattern matching, using tools like regular expressions (instead of simple wildcards), part-of-speech tagging (to match grammatical patterns), or named entity recognition (to identify people, places, etc.). Compare the enhanced version with your original.
 2. **Emotional state tracking**: Detect emotional words (happy, sad, angry, etc.), track the emotional state across turns, and adjust the responses to match. Visualize the emotional trajectory of the conversation.
 3. **Conversation analytics**: Track which patterns match most often, measure the length and depth of conversations, identify common topics, and detect when users disengage or get frustrated. Create visualizations of these metrics across multiple conversations.
-4. **Simple transformer comparison**: Fine-tune a small model (GPT-2, DistilGPT-2) on therapy conversations, and compare it with ELIZA on the same test conversations. Analyze where each system excels, and measure the computational costs versus the gains in performance.
+4. **Simple transformer comparison**: Implement a minimal transformer-based chatbot by fine-tuning a small model (GPT-2, DistilGPT-2) on therapy conversations. Compare it with ELIZA on the same test conversations. Analyze where each system excels, and measure the computational costs versus the gains in performance.
 5. **Hybrid system**: Combine ELIZA's pattern matching (for structure) with modern natural language understanding (NLU) tools (for working out what the user means), template responses with learned variations, and a memory of the conversation's context. Document your design decisions, and what improved.
 
 ### Deliverables for Part 4
