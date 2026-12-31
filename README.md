@@ -423,14 +423,12 @@ You're encouraged to use ChatGPT, Claude, or Copilot to:
 - Draft and improve your design document and implementation plan (see [the tips above](#vibe-coding-is-encouraged))
 
 You must:
-- Write your own code and analysis (even if AI helped you with it)
 - Understand every line of code you submit
+- Write your own explanations, analyses, and reflections, in your own words and without using AI
 - Cite any significant code snippets that you adapt from other sources
 - Tell me what AI did, in your [AI disclaimer](#ai-disclaimer-statement)
 
-There are two parts of this assignment where you can't use generative AI:
-- **Your reflection (Part 3)**: write it yourself, in your own words
-- **Your conversation examples (Part 2)**: come up with original conversations yourself
+That second rule covers everything that you write in Part 2 (your notes on the conversations, and the three analyses) and all of Part 3. You also can't use AI to come up with your conversation examples in Part 2, so please think of those yourself. (The modern chatbot's replies in your comparison are fine, of course!)
 
 You're also welcome to discuss concepts and approaches with your classmates, search for online tutorials and ELIZA resources, and ask questions in class, in office hours, or on Discord.
 
