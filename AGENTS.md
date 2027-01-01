@@ -16,7 +16,7 @@ This is one student's repository for Assignment 1 of PSYC 51.17 (Models of Langu
 
 - It needs to run from top to bottom without errors in a fresh Google Colab session. It can also be run in Jupyter.
 - The first code cell downloads `instructions.txt` if it isn't already there. Any packages that the notebook needs should be installed in the notebook itself.
-- Leave the `chat(rules)` call commented out, since it waits for somebody to type. Use the scripted conversation instead.
+- Leave the `chat(rules)` call in Part 1 commented out, since it waits for somebody to type. Use the scripted conversation instead. The one in the "Live demo" section should stay active.
 - Save the notebook with its outputs, so that the results are visible.
 
 ## Parts that AI must not write
