@@ -4,135 +4,121 @@
 >
 > **Due:** January 25, 2027 at 11:59 PM EST
 >
-> Complete your work in Google Colab, then push your notebook to the repository before the deadline.
+> Do your work in the notebook that's already in your repository (I recommend using Google Colab), then save it back to your repository before the deadline.
 
 ---
 
 ## Overview
 
-In this assignment, you will build a simplified version of ELIZA, one of the earliest programs to mimic human conversation. Created by Joseph Weizenbaum at MIT in 1964-1966, ELIZA was designed to simulate a session with a non-directive (Rogerian) psychotherapist using simple pattern matching and string manipulation.
+In this assignment you'll build a simplified version of ELIZA, one of the first chatbots. Joseph Weizenbaum created it at MIT between 1964 and 1966. ELIZA plays the part of a (Rogerian) psychotherapist, and it does this by matching patterns in what you type and rearranging your words. There's no learning involved.
 
-But this assignment goes beyond just implementing a chatbot. You'll also analyze what makes ELIZA feel conversational despite its simplicity, compare it to modern chatbots, and reflect on the psychological phenomenon known as the "ELIZA effect"—the tendency for people to attribute human-like understanding to computer programs.
+Once your chatbot is working, you'll try to figure out why something so simple can feel like a conversation. You'll also compare it to a modern chatbot, and reflect on the "ELIZA effect" (i.e., our tendency to think that a computer program understands us like another person would).
 
-This is your first assignment in the course, and it's designed to introduce you to fundamental concepts in natural language processing: pattern matching, text manipulation, rule-based systems, and the critical distinction between appearing intelligent and actually understanding language.
-
-### Vibe coding is encouraged!
-
-For this assignment, it is *possible* to code everything from scratch in the allotted assignment time (1 week). However, I strongly recommend that you use a coding agent to help you implement the core components. Some suggestions are provided [below](#resources-and-references). If you're already familiar with vibe coding, then feel free to use whatever approach you're comfortable with. If you're new to vibe coding, or if you'd like to try something different, what works well for me is:
-
-1. Start with a highly detailed description of *exactly* what you want your coding agent to make. I would suggest including the assignment as a reference file to provide additional instructions and context. But to increase the chances of *working* code, hallucinations, and other quality issues, you should explain as clearly as possible precisely what the core algorithms are, how the work should be approached, and so on. In order to create this document, it is critical that *you* have a detailed and comprehensive understanding of what the solution should look like. You don't necessarily need to know how to *code* it yourself (LLMs are fantastic at writing code), but you *do* need to know exactly what each function will do (i.e., what are the inputs, what are the outputs, and how can you convince yourself that it's working-- including tricky edge cases). It helps to include examples to illustrate how each component should work.
-
-2. Next, pass your description to your coding agent, and ask it to come up with a detailed **technical design document**. You should review this in detail, edit carefully, and iterate (with help from the coding agent, other LLMs, web searches, and your own intuitions) until you are 100% happy with the design. Ideally the design should contain skeleton code and/or code snippets showing exactly how each component of your project will be implemented.
-
-3. Once you have your technical design document, the next step is to construct a detailed **implementation plan**. Given your *target* (i.e., your technical design document) ask your coding agent to draft a plan for how to implement it. You can use both the assignment instructions and your technical design document as context.  Since implementation plans can get lengthy, you may be pushing up against the context limits of your coding agent of choice. A nice "trick" is to break your task into smaller sub-tasks, and then use agents to do each sub-task. Then no single instance of the coding agent needs to store the full code base and plan in its context.  As with the technical design document, you should iterate until you are 100% happy with the plan.  Importantly, you should include in your plan a way of verifying that everything is working correctly.
-
-4. Then let your model "loose" on the problem and have it **draft a solution**.  Provide the assignment, technical design document, and implementation plan as context.  It's highly likely that the first solution your coding agent comes up with will be wrong in important ways-- it might not run, it might not do what you asked, you might have had a conceptual bug in your understanding that propagated to the model's solution, and so on.  That's where you should turn to the verification checks from your implementation plan.  In addition to making sure those checks "pass," you should also (when you're creating chatbots or other interactive applications, like in this assignment) *use it yourself*. Pretend you're *using* your chatbot (e.g., pretend you're me, and you're trying to stress test the implementation). Does the code behave like you expect? Does the code break down in unexpected ways? Does it break down in *expected* ways? Are there any pieces that you don't understand fully?
+I designed this to be about a week of work, and you'll have a bit longer than that to do it (January 13 to January 25). I'd strongly recommend using a coding agent to help with the code, and there's a description of [what works well for me](#vibe-coding-is-encouraged) under the tips.
 
 ## Learning Objectives
 
-By completing this assignment, you will:
+By the end of this assignment, you will be able to:
 
-1. **Implement a rule-based chatbot** using pattern matching and text transformations
-2. **Understand the mechanics of ELIZA** including pre/post-substitutions, synonym handling, and decomposition/reassembly
-3. **Analyze conversational patterns** by testing ELIZA on diverse inputs
-4. **Compare simple and complex approaches** to conversational AI
-5. **Explore psychological aspects** of human-computer interaction (ELIZA effect, anthropomorphization)
-6. **Reflect critically** on what conversation actually requires vs. what creates the illusion of understanding
-7. **Appreciate historical context** of early AI and its relevance to modern systems
+- Build a rule-based chatbot, and explain how its substitutions, synonyms, and decomposition and reassembly rules work
+- Analyze conversations by testing ELIZA on many different kinds of inputs
+- Compare simple and complex approaches to building chatbots, and explain how early AI relates to the systems we use today
+- Discuss the psychology of how people interact with computers (e.g., the ELIZA effect, and our habit of treating programs like people)
+- Reflect on what a conversation actually requires, versus what's enough to make it look like somebody understands you
+
+---
 
 ## Background
 
 ### The ELIZA Effect
 
-When Weizenbaum first demonstrated ELIZA, he was shocked by people's reactions. His secretary, who watched him build the program, asked him to leave the room so she could talk to ELIZA privately. Users shared intimate details of their lives. Some refused to believe it was "just" a program following simple rules.
-
-This phenomenon—the tendency to attribute human-like understanding to computer systems based on their outputs—became known as the **ELIZA effect**. It's particularly relevant today as we interact with increasingly sophisticated chatbots and AI systems.
+Weizenbaum's secretary watched him build ELIZA, so she knew (roughly) what it was. She still asked him to leave the room so that she could talk to it in private! Other people told it intimate details about their lives, and some of them wouldn't believe that it was "just" following rules. Weizenbaum was shocked by all of this. We now call it the ELIZA effect, and it comes up a lot with today's chatbots, too. You may have even felt it yourself.
 
 ### How ELIZA Works
 
-Unlike modern chatbots that use machine learning, ELIZA operates purely through:
+ELIZA looks for keywords and patterns in what the user types, and swaps some words for others (both before and after matching). It builds its replies by filling in templates that somebody wrote ahead of time. It has one simple memory rule (the patterns marked with `$`), and otherwise it treats every message as though it were the first one.
 
-1. **Pattern Matching**: Identifying keywords and patterns in user input
-2. **Text Transformations**: Applying substitutions to normalize and manipulate text
-3. **Template Responses**: Using predefined templates to generate replies
-4. **Almost No Context**: One simple memory rule (patterns marked with `$`), no learning, no real understanding
+This works surprisingly well for a therapist, since turning your own words back into a question is something that a Rogerian therapist might really do.
 
-Despite this simplicity, ELIZA can create surprisingly convincing conversational experiences, especially when mimicking a Rogerian psychotherapist who reflects questions back to the patient.
-
-### Why This Matters
-
-Understanding ELIZA is crucial for understanding modern AI:
-- It demonstrates the difference between **appearing intelligent** and **being intelligent**
-- It shows how simple rules can create compelling illusions
-- It raises questions about what we mean by "understanding" and "conversation"
-- It provides historical context for today's language models
+---
 
 ## Part 1: Implementation
 
-You will follow these steps to complete the assignment. Each part corresponds to specific functionality that the chatbot must have.
+Your chatbot needs to do each of the following things.
 
 ### 1. Read the Rules from a File
-The chatbot will use a predefined file (`instructions.txt`) containing patterns, synonyms, and rules for text manipulations. You will need to write code to read and parse this file into an appropriate data structure that your program can use for:
-- Greeting the user at the start and end of the conversation.
-- Substituting text before and after pattern matching.
-- Handling synonym substitutions.
-- Matching user inputs to patterns and responding appropriately.
 
-### 2. Start with a Greeting
-Once the chatbot starts, it should display one of the pre-defined greeting lines from the `instructions.txt` file. For example:
-```
-Welcome. What brings you here today?
-```
+All of ELIZA's rules are in [`instructions.txt`](instructions.txt). You'll write a parser that reads this file into a data structure that the rest of your code can use. Your parser should take the file's path as an input, so that your chatbot can also be used with other rules files.
 
-### 3. Implement the Conversation Loop
-Your chatbot should repeatedly ask for user input and respond based on pattern matching until the user types a quit command. The conversation ends when the user enters one of the quit keywords specified in the instructions file (e.g., `bye`, `quit`).
+Each line starts with a label:
 
-### 4. Pre-Substitutions
-Before matching patterns, the chatbot should perform **pre-substitutions**. These substitutions map certain words to alternatives that are easier for the chatbot to handle. For example:
+| Line | What it means |
+|-|-|
+| `initial:` and `final:` | Greetings and goodbyes. There can be several of each, and you can pick any one of them. |
+| `quit:` | A word that ends the conversation |
+| `pre: dont don't` | Before matching, replace the first word with the rest of the line |
+| `post: me you` | The same idea, but for the words that go back into the reply |
+| `synon: sad unhappy depressed sick` | A group of synonyms. The first word is the group's name (and it's also in the group). |
+| `key: remember 5` | A keyword and its rank. Higher ranks win. If there's no number, the rank is 0. |
+| `decomp:` | A pattern (or "decomposition rule") for the keyword above it. Try a keyword's patterns in order, and use the first one that matches. |
+| `reasmb:` | A reply (or "reassembly rule") for the pattern above it |
+
+Patterns and replies can also include these symbols:
+
+| Symbol | What it means |
+|-|-|
+| `*` | Any sequence of words, including no words at all |
+| `@sad` | Any one word from the "sad" group |
+| `(2)` | In a reply, the words that were captured by the second numbered part of the pattern. Every `*` and every `@` word counts as a part, from left to right, starting with `(1)`. |
+| `$` | At the start of a pattern, save this reply for later instead of using it now (see [step 5](#5-pattern-matching)) |
+| `goto what` | In place of a reply, use the rules for the keyword `what` instead |
+
+### 2. Run the Conversation
+
+When the chatbot starts, it should display one of the `initial` lines from the rules file (e.g., "Welcome. What brings you here today?"). Then it should keep asking for input and responding to it, until the user types one of the quit words from the rules file (e.g., `bye` or `quit`). At that point, print one of the `final` lines (e.g., "See you again next week.") and stop.
+
+The rules file puts a space before some of its punctuation marks. You can take those spaces out or leave them in.
+
+### 3. Pre-Substitutions
+
+Before looking for keywords, convert the user's message to lowercase and take out the punctuation. Then apply the **pre-substitutions**, which replace some words with others that are easier for the rules to handle. For example:
 - `dont` → `don't`
 - `recollect` → `remember`
 
-You should implement a function that performs these substitutions on the user’s input before further processing.
+### 4. Synonym Handling
 
-### 5. Synonym Handling
-Your chatbot should also handle **synonym substitution**. The rules file provides sets of synonyms that the chatbot should treat as equivalent for pattern matching purposes. For example, the words "sad", "unhappy", and "depressed" are considered synonymous.
+The rules file lists groups of words that should be treated as equivalent. For example, "sad", "unhappy", "depressed", and "sick" are all in the "sad" group, so `@sad` in a pattern matches any one of them.
 
-You will need to implement synonym substitution, where the input is normalized before attempting to match any patterns. For example, if a user says, "I am unhappy," the chatbot should recognize that "unhappy" is synonymous with "sad."
+Synonyms only affect matching. Don't change the user's message itself! If somebody types "I am unhappy", the pattern `* i am * @sad *` should match, but the reply should still say "unhappy". (There's also a group that includes "am", "is", "are", and "was", so if you replaced every word with its group's name, "I am" would turn into "I be" and the pattern wouldn't match anymore.)
 
-### 6. Pattern Matching
-Your chatbot needs to match user input against a set of predefined patterns (as specified in the `instructions.txt` file). Patterns contain:
-- **Decomposition rules**: These define how to break down a sentence into components.
-- **Reassembly rules**: These dictate how to form a response based on the decomposed parts of the sentence.
+### 5. Pattern Matching
 
-For example, if the user says, "I am feeling sad," the decomposition rule `* i am * @sad *` matches, and its first reassembly rule responds with, "I am sorry to hear that you are sad."
+This is the core of the chatbot. For each message:
 
-You should:
-- Match user input to the most relevant pattern.
-- Decompose the input according to the matched pattern.
-- Reassemble the parts into a response.
+1. Find all of the keywords in the message, and start with the one that has the highest rank. If two keywords have the same rank, use whichever one comes first in the message.
+2. Try that keyword's patterns in order. If none of them match, move on to the next keyword.
+3. When a pattern matches, split the message into the pattern's numbered parts, and use one of its replies. Weizenbaum's ELIZA works through each pattern's replies in order (and then starts over), so that it doesn't repeat itself right away. You can do it that way, or pick a reply at random.
+4. If the matching pattern starts with `$`, save its reply and then keep looking for one to use now. When a later message doesn't match anything, use a saved reply if you have one.
 
-### 7. Post-Substitutions
-Once the chatbot has generated a response, it should perform **post-substitutions** to finalize the output. This step swaps certain words to ensure grammatical correctness. For example:
+For example, suppose the user says, "I am feeling sad." The decomposition rule `* i am * @sad *` matches. Part 1 is empty, part 2 is "feeling", and part 3 is "sad". The first reassembly rule is `I am sorry to hear that you are (3) .`, so the reply is "I am sorry to hear that you are sad."
+
+### 6. Post-Substitutions
+
+If the chatbot repeated the user's words back exactly, "me" and "you" would be the wrong way around. **Post-substitutions** fix this by swapping words like these:
 - `i` → `you`
 - `your` → `my`
 
-For instance, if the user says, "My dog hates me," the reassembly rule `Your (2) ?` reflects the captured words "dog hates me" back. Post-substitution changes "me" to "you" in those words, so the chatbot responds with, "Your dog hates you?"
+Only apply them to the words you captured from the user, *before* you put those words into the reassembly rule. The rest of the reply is already written from the chatbot's point of view, so swapping words there would break it. Also, swap each word just once (otherwise "me" could turn into "you" and then right back into "me").
 
-### 8. Generate Responses and Continue the Loop
-Once the chatbot generates a response, it should display the response and continue the conversation until the user types a quit command. The chatbot should have default responses if no patterns match the user input, such as:
-```
-I'm not sure I understand you fully. Can you elaborate?
-```
+For example, if the user says, "My dog hates me," then the pattern `* my *` captures "dog hates me". The post-substitutions turn that into "dog hates you". The reassembly rule is `Your (2) ?`, so the chatbot responds with, "Your dog hates you?"
 
-### 9. Quit and Final Message
-When the user inputs one of the quit keywords (e.g., `bye` or `quit`), the chatbot should print a final message, like:
-```
-See you again next week.
-```
+### 7. Default Responses
+
+If nothing matches (and there isn't a saved reply to use), choose a default response. These are listed under the special keyword `xnone` (e.g., "I'm not sure I understand you fully.").
 
 ### Example Conversation
 
-Your chatbot should handle a conversation like the following:
+Your chatbot should be able to handle a conversation like this one:
 
 ```
 Chatbot: Welcome. What brings you here today?
@@ -146,373 +132,141 @@ Chatbot: That will be $200.
 
 ### Implementation Requirements
 
-- **No hard-coded responses**: You're provided with an example [`instructions.txt`](instructions.txt) file. However you should read from the file to generate all of the messages, rules, and patterns *when you initialize a new instance of your chatbot*. Your code should be able to support other `instructions.txt` files as long as they follow the same syntax and formatting (even if the numbers of rules are different, the specific words are different, and so on).
-- **Initial and final messages**: These must be drawn from the predefined options in [`instructions.txt`](instructions.txt)
-- **Pre-substitutions, synonym handling, and post-substitutions**: Must be implemented according to the rules in [`instructions.txt`](instructions.txt)
-- **Pattern matching**: Must use the decomposition and reassembly rules from [`instructions.txt`](instructions.txt) to generate responses
-- **Conversation loop**: The chatbot must continue the conversation until the user types a quit word
-- **Code quality**: Well-organized, commented code with clear function/class structure
+- **No hard-coded responses**: Every message, rule, and pattern should be read in from the rules file when you start up a new chatbot. Your code should also work with other files that follow the same format, even if they have different words, or a different number of rules. I'll test your chatbot using a rules file that it hasn't seen before.
+- **Code quality**: Organize your code into functions or classes, and add comments. Use markdown cells to explain how your approach works. You don't need to organize your code in the same way as the template.
+- **No waiting for typing**: When I choose "Run all", a call to `input()` will make the notebook stop and wait for somebody to type something. Please show a scripted conversation instead (the template has a cell for this). It should include your chatbot's greeting and its goodbye. The one exception is the "Live demo" section at the end, which is supposed to wait for somebody to type. (I skip that section when I run your notebook.)
+
+### Deliverables for Part 1
+- A complete, working chatbot that handles all of the types of rules in `instructions.txt`
+- Clean, commented code, with markdown cells that explain your approach
+- A scripted conversation, from greeting to goodbye
+
+---
 
 ## Part 2: Analysis and Exploration
 
-Once your ELIZA implementation is working, conduct the following analyses to understand what makes it tick and where it breaks down.
+Once your chatbot is working, use it to explore what ELIZA does well and where it breaks down. All four of these sections are required.
 
-### 1. Conversation Testing (Required)
+### 1. Conversation Testing
 
-Test your ELIZA on at least 5 different conversation scenarios:
+Test your chatbot using at least 5 different conversations (one of each kind):
 
-a) **Typical therapy session**: Discuss feelings, family, dreams (what ELIZA was designed for)
+- **Typical therapy session**: Discuss feelings, family, or dreams (this is what ELIZA was designed for)
+- **Technical/factual questions**: Ask about facts, math problems, or technical information
+- **Casual conversation**: Try small talk about the weather, hobbies, or daily life
+- **Adversarial testing**: Try to "break" ELIZA using unusual inputs, edge cases, or nonsense
+- **Emotional depth**: Stay on a single topic across multiple turns
 
-b) **Technical/factual questions**: Ask about facts, math problems, or technical information
+Come up with these conversations yourself, rather than asking AI for examples. For each one:
 
-c) **Casual conversation**: Try small talk about weather, hobbies, or daily life
-
-d) **Adversarial testing**: Try to "break" ELIZA with unusual inputs, edge cases, or nonsense
-
-e) **Emotional depth**: Explore a single topic in depth across multiple turns
-
-For each conversation:
-- Include the full transcript in your notebook
+- Include the full transcript, using replies from your own chatbot
 - Describe what worked and what didn't
-- Identify specific patterns that matched (or failed to match)
-- Describe where ELIZA seems "intelligent" vs. where the illusion breaks
+- Say which patterns matched (or failed to match)
+- Point out where ELIZA seems "intelligent", and where the illusion breaks
 
-### 2. The ELIZA Effect Analysis (Required)
+### 2. The ELIZA Effect
 
-Reflect on the psychological aspects of interacting with ELIZA (500-1000 words in total:
+What is it like to talk to your chatbot? Answer these three questions (500-1000 words in total), and support your answers with an example or two:
 
-a) **When does ELIZA feel human?**
-   - What specific responses create the illusion of understanding?
-   - Which conversational techniques (reflection, questions) are most effective?
-   - How does the psychotherapist framing affect perception?
+- **When does ELIZA feel human?**
+  - Which specific responses make it seem like ELIZA understands you?
+  - Which conversational techniques work best (e.g., reflecting your words back, or asking questions)?
+  - How does it matter that ELIZA is supposed to be a therapist?
+- **When does the illusion break?**
+  - What inputs reveal ELIZA's limitations?
+  - What kinds of context does ELIZA lose track of?
+  - What happens to the experience when its responses start to repeat?
+- **Modern parallels**
+  - How do modern chatbots create similar illusions?
+  - What techniques do they use beyond pattern matching?
+  - When do modern systems still act like ELIZA?
 
-b) **When does the illusion break?**
-   - What inputs expose ELIZA's limitations?
-   - What types of context does ELIZA fail to maintain?
-   - How do repetitive responses affect the experience?
+### 3. Pattern Analysis
 
-c) **Modern parallels**
-   - How do modern chatbots create similar illusions?
-   - What techniques do they use beyond pattern matching?
-   - Where do modern systems still exhibit "ELIZA-like" behaviors?
+Look closely at ELIZA's rules (500-1000 words in total), and use examples from `instructions.txt`:
 
-### 3. Pattern Analysis (Required)
+- **Pattern effectiveness**
+  - Which patterns are the most useful?
+  - Which keywords have priority (i.e., higher ranks)?
+  - Why might some patterns be prioritized over others?
+- **Coverage gaps**
+  - What topics or types of conversation aren't covered?
+  - What new patterns would improve ELIZA's performance?
+  - How would you extend the rules?
+- **Substitution impact**
+  - How do the pre- and post-substitutions affect the responses?
+  - Find some examples where the substitutions are critical
+  - What happens if they're applied incorrectly?
 
-Analyze ELIZA's rule system (500-1000 words in total):
+### 4. Comparison with Modern Chatbots
 
-a) **Pattern effectiveness**
-   - Which patterns in `instructions.txt` are most useful?
-   - Which keywords have priority (higher rank numbers)?
-   - Why might certain patterns be prioritized over others?
+Compare your chatbot to a modern one (500-1000 words in total, not counting excerpts from your conversations).
 
-b) **Coverage gaps**
-   - What topics or conversation types are not covered?
-   - What patterns would improve ELIZA's performance?
-   - How would you extend the rule set?
+First, **choose a system to compare it with**:
 
-c) **Substitution impact**
-   - How do pre- and post-substitutions affect responses?
-   - Find examples where substitutions are critical
-   - What happens if substitutions are applied incorrectly?
+- ChatGPT (or a similar LLM-based chatbot)
+- A simple chatbot library (ChatterBot, Rasa, etc.)
+- Another student's enhanced ELIZA (if available)
+- Another [demo model](https://context-lab.com/llm-course/demos/chatbot-evolution/) from this course
 
-### 4. Comparison with Modern Chatbots (Required)
+Next, **test them side by side**. Use the same prompts with both systems, and compare the quality, coherence, and relevance of their responses. Include at least 3 example conversations (10+ turns each). If the other chatbot is on a website, you can paste its replies into your notebook. Try to really find the limits of each model and *also* find what each model does especially well.
 
-Compare your ELIZA implementation with a modern chatbot (500-1000 words in total, excluding conversation excerpts):
+Then **explain what you found**:
 
-a) **Choose a comparison system**
-   - ChatGPT (or similar LLM-based chatbot)
-   - A simple chatbot library (ChatterBot, Rasa, etc.)
-   - Another student's enhanced ELIZA (if available)
-   - Another [demo model](https://context-lab.com/llm-course/demos/chatbot-evolution/) from this course
+- What can the modern system do that ELIZA can't?
+- Are there any situations where ELIZA does about as well?
+- What would it take to close the gap? E.g., if we could just be a bit more clever, or if we had enough time, could we (in principle) write down enough ELIZA-style rules to achieve performance comparable to today's best chatbots? Or is something "more" needed? What do you think that *something* is?
 
-b) **Side-by-side testing**
-   - Use the same prompts with both systems
-   - Compare response quality, coherence, and relevance
-   - Document at least 3 example conversations (10+ turns each). Try to really find the limits of each model and *also* find what each model does especially well.
+### Deliverables for Part 2
+- The transcripts from your five kinds of conversations, with your explanations of which patterns matched, and what succeeded and failed
+- Your three analyses (with examples), including why ELIZA works or fails
+- At least 3 side-by-side conversations with the other chatbot
 
-c) **Analysis**
-   - What capabilities does the modern system have that ELIZA lacks?
-   - Are there any scenarios where ELIZA performs comparably well?
-   - What's needed to bridge the gap from ELIZA to modern chatbots?  E.g., if we could just be a bit more clever, or if we had enough time, could we (in principle) write down enough ELIZA-style rules to achieve performance comparable to today's best chatbots?  Or is something "more" needed? What do you think that *something* is?
+---
 
-## Part 3: Reflection and Insights (Required)
+## Part 3: Reflection
 
-Write a thoughtful reflection (500-1000 words in total) addressing:
+Write a reflection (500-1000 words in total) on the four topics below. This part is required. There aren't any right answers here, but I'd like to hear your reasons for whatever you end up saying. Please write this part yourself, in your own words, without using AI.
 
 1. **What is conversation?**
    - What does ELIZA reveal about the nature of conversation?
-   - Can pattern matching alone constitute "conversation"?
-   - What's missing from ELIZA that humans have?
+   - Can pattern matching alone count as "conversation"?
+   - What do people have that ELIZA is missing?
 
 2. **Understanding vs. simulation**
    - Does ELIZA "understand" anything? Why or why not?
    - What would it take for a system to truly understand language?
-   - How do we know if modern LLMs "understand" vs. just simulate?
+   - How could we tell whether modern LLMs "understand" or just simulate understanding?
 
 3. **The gap to modern AI**
-   - What are the key limitations of rule-based approaches?
-   - What fundamental advances enabled modern chatbots?
-   - What problems remain unsolved even with modern systems?
+   - What are the main limitations of rule-based approaches?
+   - What advances made modern chatbots possible?
+   - What problems are still unsolved, even with modern systems?
 
 4. **Ethical implications**
-   - Should users be informed they're talking to a bot?
+   - Should people be told when they're talking to a bot?
    - What are the risks of systems that simulate understanding?
    - How do Weizenbaum's concerns apply to today's AI?
 
+### Deliverables for Part 3
+- Your thoughts on all four topics, including how they connect to modern AI (500-1000 words in total)
+
+---
+
 ## Part 4: Extensions (Optional Bonus)
 
-Choose one or more extensions to enhance your ELIZA. Each is worth +1 point, up to +5 in total (the assignment is out of 100).
+If you'd like to take your ELIZA further, choose one or more of these extensions. Each is worth +1 point if you get it working and explain it, up to +5 in total (the assignment is out of 100). The memory rule (`$`) doesn't count as an extension, since it's part of the basic rules file.
 
-### Extension 1: Advanced Pattern Matching
+1. **Advanced pattern matching**: Improve the pattern matching, using tools like regular expressions (instead of simple wildcards), part-of-speech tagging (to match grammatical patterns), or named entity recognition (to identify people, places, etc.). Compare the enhanced version with your original.
+2. **Emotional state tracking**: Detect emotional words (happy, sad, angry, etc.), track the emotional state across turns, and adjust the responses to match. Visualize the emotional trajectory of the conversation.
+3. **Conversation analytics**: Track which patterns match most often, measure the length and depth of conversations, identify common topics, and detect when users disengage or get frustrated. Create visualizations of these metrics across multiple conversations.
+4. **Simple transformer comparison**: Implement a minimal transformer-based chatbot by fine-tuning a small model (GPT-2, DistilGPT-2) on therapy conversations. Compare it with ELIZA on the same test conversations. Analyze where each system excels, and measure the computational costs versus the gains in performance.
+5. **Hybrid system**: Combine ELIZA's pattern matching (for structure) with modern natural language understanding (NLU) tools (for working out what the user means), template responses with learned variations, and a memory of the conversation's context. Document your design decisions, and what improved.
 
-Implement improved pattern matching using:
-- **Regular expressions** instead of simple wildcards
-- **Part-of-speech tagging** to match grammatical patterns
-- **Named entity recognition** to identify people, places, etc.
+### Deliverables for Part 4
+- For each extension you choose, working code and an explanation
 
-Compare the enhanced version with your original implementation.
-
-### Extension 2: Emotional State Tracking
-
-Add a simple emotion tracking system:
-- Detect emotional words (happy, sad, angry, etc.)
-- Track emotional state across conversation turns
-- Adjust responses based on detected emotion
-- Visualize emotional trajectory of the conversation
-
-### Extension 3: Conversation Analytics
-
-Build analytics for ELIZA conversations:
-- Track which patterns match most frequently
-- Measure conversation length and depth
-- Identify common conversation topics
-- Detect when users disengage or get frustrated
-
-Create visualizations of these metrics across multiple conversations.
-
-### Extension 4: Simple Transformer Comparison
-
-Implement a minimal transformer-based chatbot:
-- Fine-tune a small model (GPT-2, DistilGPT-2) on therapy conversations
-- Compare with ELIZA on the same test conversations
-- Analyze where each system excels
-- Measure computational costs vs. performance gains
-
-### Extension 5: Hybrid System
-
-Create a hybrid system that combines:
-- ELIZA's pattern matching for structure
-- Modern NLU for understanding
-- Template responses with learned variations
-- Memory of conversation context
-
-Document design decisions and performance improvements.
-
-## Deliverables
-
-Submit a **single Jupyter notebook** that includes:
-
-### 1. Implementation (40%)
-- Complete, working ELIZA chatbot implementation following the template notebook
-- Clean, well-commented code
-- Proper handling of all rule types from `instructions.txt`
-- Markdown cells explaining your approach
-
-### 2. Conversation Examples (20%)
-- High quality and diverse content covered in conversation transcripts
-- Analysis (reflection) about each conversation
-- Pattern matching explanations
-- Examples (and discussions) of successes and failures
-
-### 3. Analysis (25%)
-- ELIZA effect analysis
-- Pattern effectiveness analysis
-- Comparison with modern chatbot (with examples)
-- Insights into why ELIZA works/fails
-
-### 4. Reflection (10%)
-- Thoughtful reflection
-- Addresses all required questions
-- Shows critical thinking about conversation and understanding
-- Connects to modern AI systems
-
-### 5. Presentation (5%)
-- Well-organized notebook structure
-- Clear markdown explanations throughout
-- Proper formatting and readability
-- Runs without errors in Google Colab
-
-### Optional Bonus
-- +1 point for each extension you implement, up to +5 in total
-
-## Evaluation Criteria
-
-If you meet all of the requirements, you'll earn a solid "B." To move into (potential) "A" territory, you'll need to go above and beyond, or go especially deep into one or more parts of the assignment. If you're not sure what that might look like, please ask me!
-
-### Technical Implementation (40 points)
-
-- **Core ELIZA functionality** (25 pts): Correct implementation of all required components
-  - Pattern matching with decomposition/reassembly (8 pts)
-  - Pre- and post-substitutions (6 pts)
-  - Synonym handling (6 pts)
-  - Conversation loop with greeting/quit (5 pts)
-
-- **Code quality** (10 pts): Organization, comments, clarity
-
-- **Completeness** (5 pts): All features working correctly
-
-### Conversation Examples and Testing (20 points)
-
-- **Diversity of tests** (8 pts): Cover required scenarios thoroughly
-- **Documentation** (7 pts): Clear transcripts with analysis
-- **Insights** (5 pts): Thoughtful observations about pattern matching
-
-### Analysis (25 points)
-
-- **ELIZA effect analysis** (8 pts): Insightful examination of psychological aspects
-- **Pattern analysis** (7 pts): Understanding of rule system effectiveness
-- **Modern comparison** (10 pts): Fair, thorough comparison with analysis
-
-### Reflection (10 points)
-
-- **Depth of thought** (5 pts): Thoughtful engagement with big questions
-- **Connections** (3 pts): Links ELIZA to modern AI systems
-- **Clarity** (2 pts): Well-written and organized
-
-### Presentation (5 points)
-
-- **Organization** (2 pts): Logical structure and flow
-- **Formatting** (2 pts): Readable, well-formatted notebook
-- **Completeness** (1 pt): Runs without errors
-
-**Total: 100 points** (plus potential bonus)
-
-### Grading Scale
-
-- **A (90-100)**: Excellent implementation with thorough analysis and insightful reflections
-- **B (80-89)**: Complete working implementation with good analysis
-- **C (70-79)**: Working ELIZA with basic analysis and some gaps
-- **D (60-69)**: Partial implementation or weak analysis
-- **F (<60)**: Incomplete or non-functional submission
-
-## Tips for Success
-
-### Getting Started
-
-1. **Read Weizenbaum's paper first**: Understanding the original design will help immensely
-2. **Start with simple patterns**: Get basic matching working before tackling complex cases
-3. **Test incrementally**: Don't write everything at once—test each component separately
-4. **Use print statements**: Debug by printing what patterns match and why
-5. **Study `instructions.txt`**: Understand the format before parsing it
-6. **Learn from a reference implementation**: Use the [reference implementation](https://context-lab.com/llm-course/demos/eliza/) from our course, including the rule breakdown and rule editor tabs, to see how each component should behave.
-
-### Common Pitfalls to Avoid
-
-1. **Incorrect pattern priority**: Patterns with higher rank numbers should be checked first
-2. **Substitution order**: Pre-substitutions before pattern matching, post-substitutions after
-3. **Wildcard matching**: The `*` should match any sequence of words
-4. **Synonym expansion**: Remember to treat all synonyms as equivalent during matching
-5. **Reassembly**: Captured groups should be properly reinserted in responses
-6. **Case sensitivity**: Normalize case for matching but preserve it appropriately in output
-
-### Debugging Strategies
-
-1. **Start tiny**: Test with just 2-3 patterns before using the full `instructions.txt`
-2. **Print everything**: Show which pattern matched and which reassembly was selected
-3. **Manual trace**: Walk through a simple example by hand to verify logic
-4. **Edge cases**: Test empty input, very long input, special characters
-5. **Compare outputs**: Check your responses against online ELIZA implementations
-
-### Making Your Analysis Stand Out
-
-1. **Be specific**: Use concrete examples from your conversations
-2. **Think critically**: Don't just describe—analyze why things work or fail
-3. **Make connections**: Link ELIZA to modern AI systems and concepts
-4. **Be honest**: It's okay to note limitations and struggles
-5. **Show creativity**: Test ELIZA in interesting or unexpected ways
-
-### Time Management
-
-This assignment is designed to be completed in **one week (7 days)**. While substantial, it is achievable within a week with focused effort. Here's a suggested daily breakdown:
-
-- **Days 1-2**: Implement core ELIZA functionality (pattern matching, pre/post-substitutions, synonym handling, conversation loop)
-- **Days 3-4**: Conduct conversation testing and analysis (at least 5 diverse conversation scenarios, ELIZA effect analysis, pattern effectiveness analysis)
-- **Days 5-6**: Complete comparison with modern chatbots and write your reflections and discussions
-- **Day 7**: Polish your notebook, test it in a fresh Colab session, and prepare for submission
-
-**Key tip**: These phases can overlap! While implementing, you can begin testing. While analyzing, you can refine your implementation. The daily breakdown above represents the primary focus for each phase, but iterating and moving between phases is normal and expected. Start early in the week and test incrementally as you build each component.
-
-## Resources and References
-
-### Essential Reading
-
-1. **Weizenbaum, J. (1966)**. "ELIZA—A Computer Program For the Study of Natural Language Communication Between Man and Machine"
-   - [PDF Link](https://web.stanford.edu/class/cs124/p36-weizenabaum.pdf)
-   - **Read this first!** It will help you understand the design and implementation
-
-### Additional Context
-
-2. **Weizenbaum, J. (1976)**. "Computer Power and Human Reason: From Judgment to Calculation"
-   - [About the book](https://en.wikipedia.org/wiki/Computer_Power_and_Human_Reason)
-   - Weizenbaum's later reflections on ELIZA and AI ethics
-   - Highly relevant to your reflection section
-
-3. **Hofstadter, D. (1995)**. "Fluid Concepts and Creative Analogies: Computer Models of the Fundamental Mechanisms of Thought"
-   - [About the book](https://en.wikipedia.org/wiki/Fluid_Concepts_and_Creative_Analogies)
-   - Chapter on the copycat program and understanding vs. simulation
-
-4. **Turkle, S. (2011)**. "Alone Together: Why We Expect More from Technology and Less from Each Other"
-   - [Review of the book](https://link.springer.com/article/10.1007/s10615-014-0511-4)
-   - Modern examination of human-computer emotional connections
-
-### Technical Resources
-
-- **ELIZA Online Implementations**: Helpful for seeing expected behavior
-  - [context-lab.com/llm-course/demos/eliza](https://context-lab.com/llm-course/demos/eliza/)
-
-- **Google Colaboratory**: Setup-free resource for writing and running code on Google Cloud machines
-  - [Link](https://colab.research.google.com/)
-  - Your assignment **must** run in Google Colaboratory: to test it, press the "Run all" button, or select "Runtime" > "Run all" from the menu. Make sure that *all* parts of the notebook run without crashing before you submit!!
-
-- **Dartmouth GenAI**: Free access to powerful LLMs that can help with coding (only for Dartmouth students, faculty, and staff)
-  - [Link (requires Dartmouth NetID)](https://chat.dartmouth.edu/)
-
-- **OpenCode**: Command line interface for vibe coding
-  - [Link](https://opencode.ai/)
-  - Suggested plugin: [oh-my-opencode](https://github.com/code-yeongyu/oh-my-opencode)
-  - Supports many providers and models, including local models
-
-- **LM Studio**: Run open models on your own computer
-  - [Link](https://lmstudio.ai/)
-  - Suggested model (depending on your machine's power): [gpt-oss](https://lmstudio.ai/models/gpt-oss)
-
-- **Antigravity**: Code development environment designed to faciliate interactions with AI agents
-  - [Link](https://antigravity.google/)
-
-- **Python String Methods**: Essential for text manipulation
-  - [Python String Documentation](https://docs.python.org/3/library/stdtypes.html#string-methods)
-
-- **Regular Expressions** (for bonus extensions):
-  - [Python re module](https://docs.python.org/3/library/re.html)
-  - [RegexOne Tutorial](https://regexone.com/)
-
-### Modern Chatbot Comparisons
-
-- **ChatGPT**: [chat.openai.com](https://chat.openai.com) - For comparison testing
-- **Claude**: [claude.ai](https://claude.ai) - Another modern system to compare
-- **Replika**: [replika.com](https://replika.com/) - Example of modern "therapeutic" chatbot
-- **Evergreen**: [evergreenai.dartmouth.edu](https://evergreenai.dartmouth.edu/) - Dartmouth's version of AI-powered therapy!
-
-### Course Materials
-
-- [**Weeks 1–2 Lecture Slides**](https://context-lab.com/llm-course/#week1): Review pattern matching and ELIZA discussion
-- **Course Readings**: [Weizenbaum (1966)](https://web.stanford.edu/class/cs124/p36-weizenabaum.pdf), along with [Fedorenko et al. (2024)](https://www.nature.com/articles/s41586-024-07522-w) and [Lupyan et al. (2020)](https://doi.org/10.1016/j.tics.2020.08.005) on language and thought
-
-### Going Deeper (Optional)
-
-- [**Searle, J. (1980)**](http://www.cse.buffalo.edu/~rapaport/Papers/Papers.by.Others/Searle/searle80-MindsBrainsProgs-BBS.pdf). "Minds, Brains, and Programs" - The Chinese Room argument
-- [**Turing, A. (1950)**](https://ebiquity.umbc.edu/get/a/publication/1389.pdf). "Computing Machinery and Intelligence" - The original Turing Test
-- [**Bender & Koller (2020)**](https://aclanthology.org/2020.acl-main.463.pdf). "Climbing towards NLU: On Meaning, Form, and Understanding in the Age of Data"
+---
 
 ## Submission Guidelines
 
@@ -520,78 +274,200 @@ This assignment is designed to be completed in **one week (7 days)**. While subs
 
 I'll make a private repository for you for this assignment, and GitHub will email you an invitation. You'll need to accept the invitation before you can see your repository (or push anything to it). If you can't find the email, try checking your spam folder. Invitations run out after a week, so if yours stops working, please let me know and I'll send you another one.
 
-1. **Accept the invitation**: Use the link in the email from GitHub
-   - Your repository will be called `eliza-llm-course-YOUR_USERNAME`
-   - Template repository (your private version will be based on this template): [github.com/ContextLab/eliza-llm-course](https://github.com/ContextLab/eliza-llm-course)
+Your repository will be called `ContextLab/eliza-llm-course-YOUR_USERNAME`, and it starts out as a copy of [this template](https://github.com/ContextLab/eliza-llm-course).
 
-2. Click the notebook (`.ipynb` file) to view it in GitHub
+### Turning In Your Notebook
 
-3. Click the "Open in Colab" badge at the top.  This will open a new Colaboratory session.
+Your repository already has a notebook in it, called `Assignment1_ELIZA.ipynb`. That's the file you'll fill in and turn in. Please keep its name (and turn in just the one notebook), so that I know which file to grade!
 
-4. Click the Copy to Drive button (at the top) to create an editable copy that you can work on.
+**If you're working in Google Colab** (this is what I'd recommend):
 
-4. Make your edits to the notebook file in Google Colaboratory.
+1. Go to your repository on GitHub and click on `Assignment1_ELIZA.ipynb`. Then click the "Open in Colab" badge at the top.
+2. Click **Copy to Drive** (at the top of the page). The badge opens the class template, which you can't save changes to, so do this *before* you start working.
+3. Work on your copy. When you're ready to turn it in, choose **Runtime > Run all**, and make sure that everything runs without any errors.
+4. Choose **File > Save a copy in GitHub**. Select your repository and the `main` branch, change the file path to `Assignment1_ELIZA.ipynb` (Colab adds "Copy_of_" to the beginning), and click **OK**.
 
-5. Save your changes back to GitHub using File > Save a copy in GitHub:
-  - Select the repository for your assignment from the dropdown menu
-  - Change the File path to "Assignment1_ELIZA.ipynb" (i.e., remove the "Copy_of_" text at the beginning)
-  - Add a note to the Commit message field, or leave it as the default
-  - Make sure the "Include a link to Colab" box is checked
-  - Press the "OK" button. This will sync your changes back to your GitHub repository.
+The first time you do this, Colab will ask to connect to your GitHub account. If your repository isn't in the list, open Colab's settings (the gear icon), click **GitHub**, and check "Access private repositories and organizations".
 
-5. **Verify submission**: Check that your latest commit appears in your GitHub repository before the deadline
+**If you're working on your own computer**, clone your repository, work on the notebook there, and then push it:
 
-**Deadline**: January 25, 2027 at 11:59 PM EST
+```bash
+git clone https://github.com/ContextLab/eliza-llm-course-YOUR_USERNAME.git
+cd eliza-llm-course-YOUR_USERNAME
+# ...work on Assignment1_ELIZA.ipynb, and save it with its outputs...
+git add Assignment1_ELIZA.ipynb
+git commit -m "Complete Assignment 1"
+git push
+```
+
+If any of this is new to you, my [GitHub tutorial](https://github.com/ContextLab/llm-course/blob/main/admin/github-tutorial.md) goes through each step.
+
+**However you turned it in, please check that it worked.** Open your repository on [github.com](https://github.com) and click on your notebook. You should see your finished work there, including the outputs of your code. If you can't see it, then I can't either! You don't need to turn in anything on Canvas.
+
+### Deadline
+
+This assignment is due on **January 25, 2027 at 11:59 PM EST**. I'll grade the last version you pushed before the deadline. Problem sets lose 10 points (out of 100) for each week late, rounded up to the nearest whole week. The [syllabus](https://context-lab.com/llm-course/syllabus/) has the details. Once you get your grade back, you can also revise your work and [ask for a regrade](https://github.com/ContextLab/llm-course/blob/main/admin/github-tutorial.md#asking-for-a-regrade) (once per problem set).
+
+### AI Disclaimer Statement
+
+Please fill in the "AI disclaimer" section at the end of your notebook. In a few sentences, tell me what you did versus what AI did. For example: *"I designed the experiments and wrote the discussion. Claude wrote the plotting code, which I tested and edited. I have reviewed everything in this submission."* If you didn't use AI, just say so. If you worked with anybody else, please list their names here too.
 
 ### Notebook Requirements
 
-1. **Runtime**: The notebook must run from start to finish without errors in a fresh Colab session
-2. **Dependencies**: Include all imports and installations in the notebook
-3. **Data**: The `instructions.txt` file should be loaded in your notebook (code for doing this is in the template notebook provided with the assignment)
-4. **Output**: Keep cell outputs visible in your submission
-7. **Deadline**: January 25, 2027 at 11:59 PM EST
+Your notebook **must** run in Google Colab. To test it, press the "Run all" button, or select **Runtime > Run all** from the menu. Make sure that *all* parts of the notebook run without crashing before you submit!
 
-### Before Submission Checklist
+Any figures should be saved as ordinary pictures in the notebook (e.g., using matplotlib). Interactive figures (e.g., from plotly) won't show up when I look at your work.
 
-- [ ] ELIZA implementation is complete and working
-- [ ] All conversation examples are included with analysis
-- [ ] ELIZA effect analysis is thorough and insightful
-- [ ] Modern chatbot comparison is complete with examples
-- [ ] Reflection addresses all required questions
-- [ ] Code is well-commented and organized
-- [ ] All markdown cells provide clear explanations
-- [ ] Notebook runs without errors in fresh Colab session
-- [ ] Cell outputs are visible and meaningful
-- [ ] Formatting is clean and professional
+### Before You Submit
 
-## Academic Integrity
-
-You are encouraged to:
-- Use generative AI tools (ChatGPT, Claude, Copilot) to help write and debug code
-- Discuss concepts and approaches with classmates
-- Search for online tutorials and ELIZA resources
-- Ask questions in class, office hours, or discussion forums
-
-You must:
-- Write your own code and analysis (even if AI-assisted)
-- Understand every line of code you submit
-- Write your own reflection in your own words (do *not* use generative AI to write your reflections)
-- Cite any significant code snippets adapted from external sources
-- Submit original conversation examples and analysis (do *not* use generative AI to come up with your conversation examples)
-
-Violations of academic integrity will result in a failing grade for the assignment.
-
-## Questions?
-
-If you have questions about the assignment:
-1. Review this README and the Weizenbaum paper
-2. Check the Weeks 1–2 lecture materials
-3. Post in the course discussion forum on Discord
-4. Attend office hours
-5. Email me with specific questions
-
-**Have fun exploring one of the most important programs in AI history**!
+- [ ] The notebook runs from start to finish without errors in a fresh Colab session, with all of its imports and installations included, and without waiting for anybody to type (until it gets to the "Live demo" section)
+- [ ] It loads `instructions.txt` (the template already has code for this)
+- [ ] It has all five conversations, all three analyses, and your reflection
+- [ ] The outputs of your code are saved (I'll be looking at the saved results and figures)
+- [ ] There isn't any leftover template text
+- [ ] The "Live demo" section works
+- [ ] The AI disclaimer is filled in, and it says who you worked with (if anyone)
 
 ---
 
-*ELIZA may be nearly 60 years old, but it raises questions about intelligence, understanding, and human-computer interaction that remain deeply relevant today. By building and analyzing ELIZA, you're engaging with fundamental questions that will resurface throughout this course as we explore modern language models.*
+## Presenting Your Work (50 points)
+
+You'll present this assignment during the X-hour on **Thursday, January 28 (12:15–1:05)**. You'll have about 10 minutes:
+
+1. **Run your chatbot live** (about 3 minutes, 10 points). Show us a conversation, using the "Live demo" section of your notebook. Please also share a link, so that the whole class can chat with your ELIZA.
+2. **Walk us through part of your code** (about 5 minutes, 25 points). I'll choose the part at random, and you'll find out what it is when it's your turn. Everyone will get a different part. You'll put your notebook on the screen, and tell us what the idea is, how *your* code carries it out, what you tested, and how we can see that it works. You can run your code and draw on the whiteboard, but you won't be able to use notes or AI. Have your notebook open and already run before class starts.
+3. **Answer questions** from me and your classmates (about 2 minutes, 15 points).
+
+The best way to prepare is to make sure that you understand how *all* of your notebook works. Try explaining each part out loud, without looking at your code!
+
+### Sharing Your Demo
+
+You'll share the same notebook that you turn in, so you don't need to make a separate version. (My grading tools skip the "Live demo" section, so it's fine for the last line to wait for somebody to type.)
+
+1. Open your copy of the notebook in Colab (the one in your Google Drive). Click **Share**, change "Restricted" to "Anyone with the link", and copy the link.
+2. Test it the way your classmates will use it. Open the link in a private browser window, and sign in to Colab. Choose **Runtime > Run all**. It should take less than 2 minutes to get to the first greeting.
+3. Post your link on Discord on the day of the session, before 12:15.
+
+If your notebook is late, or if you can't make it to the session, you'll present to me during an office hour within 1 week of the X-hour. The [syllabus](https://context-lab.com/llm-course/syllabus/) has the details.
+
+---
+
+## Grading Rubric (100 points)
+
+If you meet all of the requirements, you'll earn a solid "B." To move into (potential) "A" territory, you'll need to go above and beyond, or go especially deep into one or more parts of the assignment. If you're not sure what that might look like, please ask me!
+
+The [syllabus](https://context-lab.com/llm-course/syllabus/) has the grading scale, and it explains how the grading process works.
+
+Your notebook is scored out of 100 points, using the categories below. That score counts for 50 of the 100 points for this assignment, and your presentation is worth the other 50. For example, if you earn 90 points for your notebook and 43 for your presentation, your grade would be 0.5 × 90 + 43 = 88. Bonus points only count if you earn at least 20 of the 25 walkthrough points. (The "Presentation" category below is about how your notebook looks and reads, not your live presentation.)
+
+| Component | Points | Criteria |
+|-|-|-|
+| **Technical Implementation** | 40 | **Core ELIZA functionality (25)**: pattern matching with decomposition/reassembly (8), pre- and post-substitutions (6), synonym handling (6), and a conversation loop with greeting/quit (5)<br>**Code quality (10)**: Is your code organized and commented? Did you explain how it works?<br>**Completeness (5)**: Do all of the features work correctly? |
+| **Conversation Examples and Testing** | 20 | **Diversity of tests (8)**: Did you cover all five kinds of conversation?<br>**Documentation (7)**: Are your transcripts clear, and did you analyze them?<br>**Insights (5)**: What did you notice about how the patterns behave? |
+| **Analysis** | 25 | **ELIZA effect analysis (8)**: Did you look closely at the psychology of talking to ELIZA?<br>**Pattern analysis (7)**: Do you understand what the rules do, and how well they work?<br>**Modern comparison (10)**: Was your comparison fair and thorough? |
+| **Reflection** | 10 | **Depth of thought (5)**: Did you engage with the questions, and give reasons for your answers?<br>**Connections (3)**: Did you link ELIZA to modern AI systems?<br>**Clarity (2)**: Is it well written and organized? |
+| **Presentation** | 5 | **Organization (2)**: Is the notebook in a sensible order?<br>**Formatting (2)**: Is it easy to read?<br>**Completeness (1)**: Does it run without errors in Google Colab? |
+
+**Bonus opportunities (+1 point each):** any of the five extensions in [Part 4](#part-4-extensions-optional-bonus). Bonus points are capped at +5.
+
+---
+
+## Tips for Success
+
+### Start Small
+
+Read Weizenbaum's paper first, since it'll help you understand why ELIZA was designed the way it was. Then look through `instructions.txt` before you write your parser. Get 2-3 patterns working before you try the full rules file, and test each piece as you go.
+
+It also helps to play with the class demo. My [reference implementation](https://context-lab.com/llm-course/demos/eliza/) has a rule breakdown tab that shows you what happens to your message at each step, and a rule editor tab where you can change the rules.
+
+### Vibe coding is encouraged!
+
+It's *possible* to code everything from scratch in the time you have. However, I strongly recommend that you use a coding agent to help you implement the core components. There are some suggestions [below](#coding-tools). If you're already familiar with vibe coding, then feel free to use whatever approach you're comfortable with. If you're new to it, or if you'd like to try something different, what works well for me is:
+
+1. Start with a **highly detailed description** of *exactly* what you want your coding agent to make. I would suggest including the assignment as a reference file. But to increase the chances of getting *working* code (and to avoid hallucinations and other quality issues), you should also explain as clearly as possible what the core algorithms are, and how the work should be approached. You don't necessarily need to know how to *code* it yourself (LLMs are fantastic at writing code), but you *do* need to know exactly what each function will do (i.e., what are the inputs, what are the outputs, and how can you convince yourself that it's working, including tricky edge cases). It helps to include examples.
+
+2. Next, pass your description to your coding agent, and ask it to come up with a detailed **technical design document**. Review it closely, edit carefully, and iterate (with help from the coding agent, other LLMs, web searches, and your own intuitions) until you are 100% happy with the design. Ideally it should contain skeleton code and/or code snippets showing exactly how each component will be implemented.
+
+3. Then ask your coding agent to draft a detailed **implementation plan**, using the assignment instructions and your technical design document as context. These plans can get lengthy, so you may push up against the context limits of your coding agent of choice. A nice "trick" is to break your task into smaller sub-tasks, and then use agents to do each one, so that no single agent needs to keep the full code base and plan in its context. As before, iterate until you are 100% happy with the plan. Importantly, it should include a way of verifying that everything is working correctly.
+
+4. Then let your model "loose" on the problem and have it **draft a solution**, with all of those documents as context. It's highly likely that the first solution will be wrong in important ways: it might not run, it might not do what you asked, or you might have had a conceptual bug in your understanding that propagated to the model's solution. That's where you should turn to the verification checks from your plan. In addition to making sure those checks "pass," you should also *use it yourself*. Pretend you're me, and you're trying to stress test the implementation. Does the code behave like you expect? Does it break down in unexpected ways? Does it break down in *expected* ways? Are there any pieces that you don't understand fully?
+
+### If Something Isn't Working
+
+Print out which keyword, pattern, and reply your chatbot chose. Then work through the same message by hand and see where the two disagree. It also helps to try some edge cases (e.g., an empty message, a really long one, or lots of special characters), and to compare your responses to the demo's. The most common mistakes I'd look for are checking the keywords in the wrong order (higher ranks go first), forgetting that `*` can match nothing at all, and losing the captured words on the way to the reply. Captured words can stay in lowercase, but the rest of the reply should keep the capital letters from the rules file.
+
+### Making Your Analysis Stand Out
+
+When you tell me that something worked (or didn't), show me the example you're thinking of and then explain why it happened. I'd also love to see some tests that I wouldn't have thought of. If you got stuck, or if there's something your chatbot can't do, it's OK to say so.
+
+### Recommended Timeline
+
+| Day | Tasks |
+|-|-|
+| 1-2 | Implement the chatbot |
+| 3-4 | Run your conversations, and write your analyses of the ELIZA effect and the patterns |
+| 5-6 | Compare your chatbot to a modern one, and write your reflection |
+| 7 | Clean up your notebook, test it in a fresh Colab session, and turn it in |
+
+You don't need to finish each step before starting the next one. For example, your test conversations will probably turn up some bugs that you'll want to go back and fix.
+
+---
+
+## Using AI
+
+You're encouraged to use ChatGPT, Claude, or Copilot to:
+- Help you write and debug code
+- Draft and improve your design document and implementation plan (see [the tips above](#vibe-coding-is-encouraged))
+
+You must:
+- Understand every line of code you submit
+- Write your own explanations, analyses, and reflections, in your own words and without using AI
+- Cite any significant code snippets that you adapt from other sources
+- Tell me what AI did, in your [AI disclaimer](#ai-disclaimer-statement)
+
+That second rule covers everything that you write in Part 2 (your notes on the conversations, and the three analyses) and all of Part 3. You also can't use AI to come up with your conversation examples in Part 2, so please think of those yourself. (The modern chatbot's replies in your comparison are fine, of course!)
+
+You're also welcome to discuss concepts and approaches with your classmates, search for online tutorials and ELIZA resources, and ask questions in class, in office hours, or on Discord.
+
+The [syllabus](https://context-lab.com/llm-course/syllabus/) has the full AI policy, including what happens if somebody doesn't follow it.
+
+---
+
+## Resources
+
+### Key Libraries
+- [Python string methods](https://docs.python.org/3/library/stdtypes.html#string-methods) (you'll use these a lot)
+- [Python re module](https://docs.python.org/3/library/re.html) and the [RegexOne tutorial](https://regexone.com/) (regular expressions, for the bonus extensions)
+
+### Papers
+- Weizenbaum (1966). [ELIZA: A Computer Program For the Study of Natural Language Communication Between Man and Machine](https://web.stanford.edu/class/cs124/p36-weizenabaum.pdf) (**read this first!** It explains the design, and how the rules work)
+- Fedorenko et al. (2024) on [language and thought](https://www.nature.com/articles/s41586-024-07522-w) (course reading)
+- Lupyan et al. (2020), also on [language and thought](https://doi.org/10.1016/j.tics.2020.08.005) (course reading)
+
+### Coding Tools
+- [Google Colab](https://colab.research.google.com/) (write and run code on Google's computers, without any setup)
+- [Dartmouth GenAI](https://chat.dartmouth.edu/) (free access to LLMs that can help with coding; you'll need a Dartmouth NetID)
+- [OpenCode](https://opencode.ai/) (command line interface for vibe coding; it supports many providers and models, including local ones). I'd suggest the [oh-my-opencode](https://github.com/code-yeongyu/oh-my-opencode) plugin.
+- [LM Studio](https://lmstudio.ai/) (run open models on your own computer). Depending on your machine's power, try [gpt-oss](https://lmstudio.ai/models/gpt-oss).
+- [Antigravity](https://antigravity.google/) (a code development environment that's designed for working with AI agents)
+
+### Chatbots to Compare
+- [Our ELIZA demo](https://context-lab.com/llm-course/demos/eliza/) (helpful for seeing how your chatbot should behave)
+- [ChatGPT](https://chat.openai.com) and [Claude](https://claude.ai)
+- [Replika](https://replika.com/) (a modern "therapeutic" chatbot)
+- [Evergreen](https://evergreenai.dartmouth.edu/) (Dartmouth's version of AI-powered therapy!)
+
+### Going Deeper (Optional)
+- [Slides from Weeks 1–2](https://context-lab.com/llm-course/#week1) (pattern matching and ELIZA)
+- Weizenbaum (1976). [Computer Power and Human Reason](https://en.wikipedia.org/wiki/Computer_Power_and_Human_Reason) (his later thoughts on ELIZA and AI ethics, which are relevant to your reflection)
+- Hofstadter (1995). [Fluid Concepts and Creative Analogies](https://en.wikipedia.org/wiki/Fluid_Concepts_and_Creative_Analogies) (see the chapter on the copycat program, and understanding versus simulation)
+- Turkle (2011). [Alone Together](https://link.springer.com/article/10.1007/s10615-014-0511-4) (a review of the book, which is about our emotional connections with computers)
+- Searle (1980). [Minds, Brains, and Programs](http://www.cse.buffalo.edu/~rapaport/Papers/Papers.by.Others/Searle/searle80-MindsBrainsProgs-BBS.pdf) (the Chinese Room argument)
+- Turing (1950). [Computing Machinery and Intelligence](https://ebiquity.umbc.edu/get/a/publication/1389.pdf) (the original Turing Test)
+- Bender & Koller (2020). [Climbing towards NLU: On Meaning, Form, and Understanding in the Age of Data](https://aclanthology.org/2020.acl-main.463.pdf)
+
+---
+
+## Questions?
+
+This page, Weizenbaum's paper, and the slides from Weeks 1–2 are good places to start. If you're still stuck, please post your question on our course Discord, come to my office hours, or send me an email. Have fun with this one!

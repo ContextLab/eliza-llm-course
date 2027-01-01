@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Please push your revised notebook first, and then fill in this form. You can request a regrade once per assignment, after I've returned your grade. The hidden checks and tests may change between rounds (for better or worse), and the second grade is final. If you have any questions about how this works, please ask me before you submit the form!
+        Please push your revised notebook first, and then fill in this form. You can request a regrade once per assignment, after I've returned your grade. The hidden checks and tests may change between rounds (for better or worse), and the second grade is final. Regrades only cover your notebook, so your presentation score will stay the same. If you have any questions about how this works, please ask me before you submit the form!
   - type: dropdown
     id: track
     attributes:
