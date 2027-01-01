@@ -194,8 +194,8 @@ key: i
     reasmb: goto was
   decomp: * i @belief * i *
     reasmb: Do you really think so ?
-    reasmb: But you are not sure you (3) .
-    reasmb: Do you really doubt you (3) ?
+    reasmb: But you are not sure you (4) .
+    reasmb: Do you really doubt you (4) ?
   decomp: * i * @belief * you *
     reasmb: goto you
   decomp: * i am *
