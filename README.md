@@ -396,7 +396,7 @@ If you get a confusing reply, try the same message in [the demo](#try-it-first) 
 
 ### Use a Coding Agent
 
-It's *possible* to code everything from scratch in the time you have, but I strongly recommend that you use a coding agent to help. My page on [coding agents](https://context-lab.com/llm-course/coding-agents/) shows you how to set one up, and we'll go over how to get good results from them in the [vibe coding lecture](https://context-lab.com/llm-course/slides/week3/lecture9.html). Whichever one you use, make sure that you understand what it wrote. You'll be explaining it to the class!
+It's *possible* to code everything from scratch in the time you have, but I strongly recommend that you use a coding agent to help. My page on [coding agents](https://context-lab.com/llm-course/coding-agents/) shows you how to set one up, and we'll go over how to get good results from them in the [vibe coding lecture](https://context-lab.com/llm-course/slides/week2/lecture5.html). Whichever one you use, make sure that you understand what it wrote. You'll be explaining it to the class!
 
 ### If Something Isn't Working
 
