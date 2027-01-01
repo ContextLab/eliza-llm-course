@@ -134,7 +134,7 @@ Chatbot: That will be $200.
 
 - **No hard-coded responses**: Every message, rule, and pattern should be read in from the rules file when you start up a new chatbot. Your code should also work with other files that follow the same format, even if they have different words, or a different number of rules. I'll test your chatbot using a rules file that it hasn't seen before.
 - **Code quality**: Organize your code into functions or classes, and add comments. Use markdown cells to explain how your approach works. You don't need to organize your code in the same way as the template.
-- **No waiting for typing**: When I choose "Run all", a call to `input()` will make the notebook stop and wait for somebody to type something. Please leave `chat(rules)` commented out in the notebook you turn in, and show a scripted conversation instead (the template has a cell for this). It should include your chatbot's greeting and its goodbye.
+- **No waiting for typing**: When I choose "Run all", a call to `input()` will make the notebook stop and wait for somebody to type something. Please show a scripted conversation instead (the template has a cell for this). It should include your chatbot's greeting and its goodbye. The one exception is the "Live demo" section at the end, which is supposed to wait for somebody to type. (I skip that section when I run your notebook.)
 
 ### Deliverables for Part 1
 - A complete, working chatbot that handles all of the types of rules in `instructions.txt`
@@ -320,7 +320,7 @@ Any figures should be saved as ordinary pictures in the notebook (e.g., using ma
 
 ### Before You Submit
 
-- [ ] The notebook runs from start to finish without errors in a fresh Colab session, with all of its imports and installations included, and without waiting for anybody to type
+- [ ] The notebook runs from start to finish without errors in a fresh Colab session, with all of its imports and installations included, and without waiting for anybody to type (until it gets to the "Live demo" section)
 - [ ] It loads `instructions.txt` (the template already has code for this)
 - [ ] It has all five conversations, all three analyses, and your reflection
 - [ ] The outputs of your code are saved (I'll be looking at the saved results and figures)
@@ -335,21 +335,18 @@ Any figures should be saved as ordinary pictures in the notebook (e.g., using ma
 You'll present this assignment during the X-hour on **Thursday, January 28 (12:15–1:05)**. You'll have about 10 minutes:
 
 1. **Run your chatbot live** (about 3 minutes, 10 points). Show us a conversation, using the "Live demo" section of your notebook. Please also share a link, so that the whole class can chat with your ELIZA.
-2. **Walk us through part of your code** (about 5 minutes, 25 points). I'll choose the part at random, and you'll find out what it is when it's your turn. Everyone will get a different part. You'll put your notebook on the screen, and tell us what the idea is, how *your* code carries it out, what you tested, and how we can see that it works. You can run your code and draw on the whiteboard, but you won't be able to use notes or AI. Have your full notebook open and already run before class starts (the copy that you share for the demo won't have everything in it).
+2. **Walk us through part of your code** (about 5 minutes, 25 points). I'll choose the part at random, and you'll find out what it is when it's your turn. Everyone will get a different part. You'll put your notebook on the screen, and tell us what the idea is, how *your* code carries it out, what you tested, and how we can see that it works. You can run your code and draw on the whiteboard, but you won't be able to use notes or AI. Have your notebook open and already run before class starts.
 3. **Answer questions** from me and your classmates (about 2 minutes, 15 points).
 
 The best way to prepare is to make sure that you understand how *all* of your notebook works. Try explaining each part out loud, without looking at your code!
 
 ### Sharing Your Demo
 
-Your repository is private, so your classmates can't open it. To make a link that they can use:
+You'll share the same notebook that you turn in, so you don't need to make a separate version. (My grading tools skip the "Live demo" section, so it's fine for the last line to wait for somebody to type.)
 
-1. In Colab, choose **File > Save a copy in Drive**.
-2. In the copy, delete everything except the setup, your code from Part 1, and the "Live demo" section. (Nobody else needs to see your analysis or your reflection.)
-3. Uncomment the last line of the demo, so that people can type to your chatbot.
-4. Click **Share**, change "Restricted" to "Anyone with the link", and copy the link.
-5. Open the link in a private browser window to make sure that it opens. Then run the whole copy in a fresh session. It should take less than 2 minutes to get to the first greeting.
-6. Post your link on Discord on the day of the session, before 12:15.
+1. Open your copy of the notebook in Colab (the one in your Google Drive). Click **Share**, change "Restricted" to "Anyone with the link", and copy the link.
+2. Test it the way your classmates will use it. Open the link in a private browser window, and sign in to Colab. Choose **Runtime > Run all**. It should take less than 2 minutes to get to the first greeting.
+3. Post your link on Discord on the day of the session, before 12:15.
 
 If your notebook is late, or if you can't make it to the session, you'll present to me during an office hour within 1 week of the X-hour. The [syllabus](https://context-lab.com/llm-course/syllabus/) has the details.
 
